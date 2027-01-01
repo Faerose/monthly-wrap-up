@@ -30,3 +30,6 @@ button.primary:hover { background: #8d72f4; }
 .book .stars span { padding: 0 1px; }
 .book .handle { position: absolute; right: -12px; bottom: -12px; width: 26px; height: 26px; background: #7b5cf0; border: 3px solid #fff; border-radius: 50%; cursor: nwse-resize; display: none; }
 .book.selected .handle { display: block; }
+
+.hint { font-size: 12px; opacity: .75; margin: 4px 0 8px; }
+#pasteStatus:empty { display: none; }
