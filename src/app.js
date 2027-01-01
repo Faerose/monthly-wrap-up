@@ -40,7 +40,8 @@
   function defaultLayout(count) {
     // Returns [{x,y,w}] for a tidy grid centred below the header.
     const { w: W, h: H } = size();
-    const top = 230, margin = 60, gap = 40;
+    const top = 230, margin = 60;
+    const gap = Math.max(16, 40 - count); // tighter gaps for bigger grids
     const availW = W - margin * 2, availH = H - top - margin;
     let best = null;
     for (let cols = 1; cols <= count; cols++) {
@@ -76,7 +77,7 @@
   }
 
   function setCount(n) {
-    n = Math.max(1, Math.min(12, n | 0));
+    n = Math.max(1, Math.min(20, n | 0));
     $('count').value = n;
     while (state.books.length < n) state.books.push(newBook(0, 0, 200));
     state.books.length = n;
