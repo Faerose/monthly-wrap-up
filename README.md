@@ -5,7 +5,7 @@ A Windows desktop app for making a monthly book reading wrap up graphic.
 - Month and year header
 - Portrait or landscape canvas
 - Upload a PNG background
-- Choose how many books (1–12) and upload a cover PNG for each
+- Choose how many books (1–20) and upload a cover PNG for each
 - Drag books to move them, drag the corner dot to resize; the 1–5 star rating stays grouped with its cover (click a star to set it, click the same star again to clear)
 - Export the finished graphic as a PNG
 
