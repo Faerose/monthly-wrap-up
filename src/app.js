@@ -119,8 +119,14 @@
     return v - 1 + 0.25;
   }
 
+  // "3", "3.5", "3.25": whole numbers without decimals, trailing zeros trimmed. Empty when unrated.
+  function ratingLabel(rating) {
+    return rating > 0 ? String(parseFloat(rating.toFixed(2))) : '';
+  }
+  const NUM_SCALE = 0.7; // number font size relative to the star font size
+
   function starsText(rating) {
-    let html = '';
+    let html = rating > 0 ? '<div class="num">' + ratingLabel(rating) + '</div>' : '';
     for (let i = 1; i <= 5; i++) {
       const fill = starFill(rating, i);
       html += '<span data-star="' + i + '" style="color:' + STAR_OFF + '">★' +
@@ -357,7 +363,19 @@
       const starW = ctx.measureText('★').width;
       const total = starW * 5 + 2 * 4; // 1px padding each side of a star, as in the preview
       let x = b.x + (b.w - total) / 2;
-      const y = b.y + imgH + (fs * 1.2 - fs) / 2;
+      const label = ratingLabel(b.rating);
+      const numFs = fs * NUM_SCALE;
+      const numH = label ? numFs * 1.2 : 0;
+      const y = b.y + imgH + numH + (fs * 1.2 - fs) / 2;
+      if (label) {
+        ctx.font = numFs + 'px ' + HEADER_FONT;
+        ctx.textAlign = 'center';
+        ctx.fillStyle = STAR_ON;
+        ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = 3; ctx.shadowOffsetY = 1;
+        ctx.fillText(label, b.x + b.w / 2, b.y + imgH + (numFs * 1.2 - numFs) / 2);
+        ctx.font = fs + 'px ' + HEADER_FONT;
+        ctx.textAlign = 'left';
+      }
       ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = 3; ctx.shadowOffsetY = 1;
       for (let i = 1; i <= 5; i++) {
         ctx.fillStyle = STAR_OFF;
