@@ -107,10 +107,25 @@
     stage.dataset.scale = scale;
   }
 
+  // Fraction (0..1) of star number `i` (1-based) that is filled for a rating like 2.75.
+  function starFill(rating, i) {
+    return Math.max(0, Math.min(1, rating - (i - 1)));
+  }
+
+  // Click logic: each click on the star that holds the rating adds 25%; at 100% the next click clears.
+  // Clicking any other star makes earlier stars full and puts that star at 25%.
+  function nextRating(rating, v) {
+    if (rating > v - 1 && rating <= v) return rating >= v ? 0 : rating + 0.25;
+    return v - 1 + 0.25;
+  }
+
   function starsText(rating) {
     let html = '';
     for (let i = 1; i <= 5; i++) {
-      html += '<span data-star="' + i + '" style="color:' + (i <= rating ? STAR_ON : STAR_OFF) + '">★</span>';
+      const fill = starFill(rating, i);
+      html += '<span data-star="' + i + '" style="color:' + STAR_OFF + '">★' +
+        (fill > 0 ? '<span class="fill" style="width:' + fill * 100 + '%;color:' + STAR_ON + '">★</span>' : '') +
+        '</span>';
     }
     return html;
   }
@@ -236,7 +251,7 @@
       const s = e.target.closest('[data-star]');
       if (!s) return;
       const v = parseInt(s.dataset.star, 10);
-      b.rating = b.rating === v ? 0 : v; // click the same star again to clear
+      b.rating = nextRating(b.rating, v);
       renderStage();
     });
 
@@ -345,8 +360,19 @@
       const y = b.y + imgH + (fs * 1.2 - fs) / 2;
       ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = 3; ctx.shadowOffsetY = 1;
       for (let i = 1; i <= 5; i++) {
-        ctx.fillStyle = i <= b.rating ? STAR_ON : STAR_OFF;
+        ctx.fillStyle = STAR_OFF;
         ctx.fillText('★', x + 1, y);
+        const fill = starFill(b.rating, i);
+        if (fill > 0) {
+          ctx.save();
+          ctx.shadowColor = 'transparent';
+          ctx.beginPath();
+          ctx.rect(x + 1, y - fs, starW * fill, fs * 3);
+          ctx.clip();
+          ctx.fillStyle = STAR_ON;
+          ctx.fillText('★', x + 1, y);
+          ctx.restore();
+        }
         x += starW + 2;
       }
       ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
