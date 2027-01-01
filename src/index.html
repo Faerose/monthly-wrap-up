@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <title>Monthly Wrap Up</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside id="panel">
+    <h1>Monthly Wrap Up</h1>
+
+    <section>
+      <h2>Header</h2>
+      <div class="row">
+        <select id="month"></select>
+        <input id="year" type="number" min="1900" max="2100">
+      </div>
+      <label class="row">Text color <input id="textColor" type="color" value="#ffffff"></label>
+    </section>
+
+    <section>
+      <h2>Layout</h2>
+      <div class="row">
+        <label><input type="radio" name="orient" value="portrait" checked> Portrait</label>
+        <label><input type="radio" name="orient" value="landscape"> Landscape</label>
+      </div>
+      <label class="row">Books <input id="count" type="number" min="1" max="12" value="4"></label>
+      <button id="arrange">Auto-arrange books</button>
+    </section>
+
+    <section>
+      <h2>Background</h2>
+      <input id="bg" type="file" accept="image/png,image/*">
+      <button id="clearBg">Remove background</button>
+    </section>
+
+    <section>
+      <h2>Books</h2>
+      <div id="bookList"></div>
+    </section>
+
+    <button id="export" class="primary">Export PNG</button>
+  </aside>
+
+  <main id="workspace">
+    <div id="stageWrap">
+      <div id="stage"></div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

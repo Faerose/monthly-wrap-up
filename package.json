@@ -1,0 +1,29 @@
+{
+  "name": "monthly-wrap-up",
+  "productName": "Monthly Wrap Up",
+  "version": "1.0.0",
+  "description": "Make a monthly book reading wrap up graphic.",
+  "main": "main.js",
+  "author": "Fae",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.faerose.monthlywrapup",
+    "productName": "Monthly Wrap Up",
+    "files": ["main.js", "src/**/*"],
+    "directories": { "output": "dist" },
+    "win": { "target": "nsis" },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true
+    }
+  }
+}
