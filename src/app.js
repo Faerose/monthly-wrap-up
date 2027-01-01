@@ -177,16 +177,50 @@
       input.accept = 'image/png,image/*';
       input.addEventListener('change', async () => {
         if (!input.files[0]) return;
-        const { url, img } = await loadImage(input.files[0]);
-        const old = b.url;
-        b.url = url; b.img = img;
-        if (old) URL.revokeObjectURL(old);
-        renderStage();
+        await setCover(b, input.files[0]);
       });
       row.append(label, input);
       list.appendChild(row);
     });
   }
+
+  async function setCover(b, file) {
+    const { url, img } = await loadImage(file);
+    const old = b.url;
+    b.url = url; b.img = img;
+    if (old) URL.revokeObjectURL(old);
+    renderStage();
+  }
+
+  let pasteTimer;
+  function pasteStatus(msg) {
+    const el = $('pasteStatus');
+    el.textContent = msg;
+    clearTimeout(pasteTimer);
+    pasteTimer = setTimeout(() => { el.textContent = ''; }, 5000);
+  }
+
+  // Ctrl+V: paste an image from the clipboard into the selected book,
+  // otherwise into the first book that has no cover yet.
+  document.addEventListener('paste', async (e) => {
+    const items = e.clipboardData ? Array.from(e.clipboardData.items) : [];
+    const item = items.find((it) => it.kind === 'file' && it.type.startsWith('image/'));
+    if (!item) return; // not an image: let normal text pasting work
+    e.preventDefault();
+    const file = item.getAsFile();
+    let i = state.selected;
+    if (i < 0 || i >= state.books.length) i = state.books.findIndex((b) => !b.url);
+    if (i < 0) {
+      pasteStatus('All books have covers. Click a book to select it, then paste to replace its cover.');
+      return;
+    }
+    try {
+      await setCover(state.books[i], file);
+      pasteStatus('Pasted cover into book ' + (i + 1) + '.');
+    } catch (err) {
+      pasteStatus('Could not read the pasted image.');
+    }
+  });
 
   function renderAll() {
     renderBookList();
