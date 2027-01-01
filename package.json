@@ -37,7 +37,8 @@
       {
         "provider": "github",
         "owner": "Faerose",
-        "repo": "monthly-wrap-up"
+        "repo": "monthly-wrap-up",
+        "releaseType": "release"
       }
     ]
   },
